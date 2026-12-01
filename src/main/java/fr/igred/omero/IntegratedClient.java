@@ -426,7 +426,7 @@ public class IntegratedClient {
 		userImages.clear();
 		userDatasets.clear();
 		userProjects = new ArrayList<>(getGroupProjects());
-		if (experimenterIndex > 0) {
+		if (experimenterIndex >= 0) {
 			long userId = users.get(experimenterIndex).getId();
 			userProjects.removeIf(p -> p.getOwner().getId() != userId);
 		}
