@@ -194,7 +194,7 @@ public final class OMEROLoaderPlugin extends PlugInFrame {
 	
 	
 	/**
-	 * Shows a error window.
+	 * Shows an error window.
 	 *
 	 * @param message The error message.
 	 */
@@ -632,13 +632,21 @@ public final class OMEROLoaderPlugin extends PlugInFrame {
 		int imageIndex = imageListIn.getSelectedIndex();
 		
 		if (imageIndex >= 0) {
-			try {
-				loader.deleteROIs(imageIndex);
-			} catch (OMEROException e) {
-				errorWindow(e.getMessage());
-			} catch (InterruptedException e) {
-				IJ.error("Thread interrupted while deleting ROIs: " + e.getMessage());
-				currentThread().interrupt();
+			String msg = "Delete all ROIs from the selected image on OMERO?";
+			int choice = JOptionPane.showConfirmDialog(this,
+													   msg,
+													   "Confirm deletion",
+													   JOptionPane.YES_NO_OPTION,
+													   JOptionPane.WARNING_MESSAGE);
+			if (choice == JOptionPane.YES_OPTION) {
+				try {
+					loader.deleteROIs(imageIndex);
+				} catch (OMEROException e) {
+					errorWindow(e.getMessage());
+				} catch (InterruptedException e) {
+					IJ.error("Thread interrupted while deleting ROIs: " + e.getMessage());
+					currentThread().interrupt();
+				}
 			}
 		} else {
 			warningWindow(NO_IMAGE_SELECTED_WARN);
