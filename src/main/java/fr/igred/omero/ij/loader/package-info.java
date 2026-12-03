@@ -15,6 +15,6 @@
  * Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 /**
- * This package contains classes and interfaces for integrating OMERO with ImageJ.
+ * This package contains the main OMEROLoaderPlugin and its related classes.
  */
-package fr.igred.ij.omero;
+package fr.igred.omero.ij.loader;

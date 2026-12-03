@@ -15,10 +15,8 @@
  * Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-package fr.igred.ij.plugin.frame;
+package fr.igred.omero.ij.loader;
 
-import fr.igred.ij.gui.OMEROLoaderConnectDialog;
-import fr.igred.ij.omero.OMEROLoaderService;
 import fr.igred.omero.Connector;
 import fr.igred.omero.OMEROException;
 import ij.IJ;
