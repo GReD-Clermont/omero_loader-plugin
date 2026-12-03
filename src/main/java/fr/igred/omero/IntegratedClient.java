@@ -357,7 +357,7 @@ public class IntegratedClient {
 		if (connected) {
 			try {
 				user = client.getUser(client.getUser().getUserName());
-				groups = client.getGroups();
+				groups = user.getGroups();
 			} catch (ExecutionException | AccessException | ServiceException e) {
 				throw new OMEROException(e.getMessage(), e);
 			}
