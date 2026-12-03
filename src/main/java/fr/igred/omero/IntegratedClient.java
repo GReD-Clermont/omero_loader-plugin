@@ -124,7 +124,7 @@ public class IntegratedClient {
 	
 	
 	/**
-	 * Adds items from a list of OMERO objects to a String JComboBox.
+	 * Formats a list of OMERO objects into a list of strings with their names and IDs.
 	 *
 	 * @param objects    The OMERO objects.
 	 * @param nameMapper The function to get the name of these objects.
